@@ -12,10 +12,12 @@ import yaml
 Store the mesh in the same folder where the latent code is located."""
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+runs_sdf.__file__ = "results/runs_sdf/"
 
 
 def read_params(cfg):
     """Read the settings from the settings.yaml file. These are the settings used during training."""
+    
     training_settings_path = os.path.join(os.path.dirname(runs_sdf.__file__),  cfg['folder_sdf'], 'settings.yaml') 
     with open(training_settings_path, 'rb') as f:
         training_settings = yaml.load(f, Loader=yaml.FullLoader)

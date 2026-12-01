@@ -19,6 +19,7 @@ import config_files
 # Select device. The 'mps' device (macOS M1 architecture) is not supported as it cannot currently handle weith normalisation. 
 device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 print(f'Device: {device}')
+runs.__file__ = "results/runs_sdf/"
 
 class Trainer():
     def __init__(self, train_cfg):
