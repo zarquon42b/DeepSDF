@@ -61,8 +61,8 @@ def generate_partial_pointcloud(cfg):
 
     # In Shapenet, the front is the -Z axis with +Y still being the up axis. 
     # Rotate objects to align with the canonical axis. 
-    mesh = utils_mesh.shapenet_rotate(mesh_original)
-
+    ## mesh = utils_mesh.shapenet_rotate(mesh_original)
+    mesh = mesh_original
     # Sample on the object surface
     samples = np.array(trimesh.sample.sample_surface(mesh, 10000)[0])
 

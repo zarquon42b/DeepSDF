@@ -64,7 +64,8 @@ def main(cfg):
             continue
 
         # In Shapenet, the front is the -Z axis with +Y still being the up axis. Rotate objects to align with the canonical axis. 
-        mesh = utils_mesh.shapenet_rotate(mesh_original)
+        #mesh = utils_mesh.shapenet_rotate(mesh_original)
+        mesh = mesh_original
         verts = np.array(mesh.vertices)
 
         # Generate random points in the predefined volume that surrounds all the shapes.

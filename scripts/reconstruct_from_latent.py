@@ -12,7 +12,7 @@ import yaml
 Store the mesh in the same folder where the latent code is located."""
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-runs_sdf.__file__ = "results/runs_sdf/"
+#runs_sdf.__file__ = "results/runs_sdf/"
 
 
 def read_params(cfg):
