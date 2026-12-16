@@ -1,4 +1,6 @@
 import torch
+import sys
+sys.path.append("")
 import model.model_sdf as sdf_model
 import torch.optim as optim
 import data.dataset_sdf as dataset

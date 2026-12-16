@@ -1,5 +1,8 @@
 import torch
 import os
+import sys
+sys.path.append("")
+
 import model.model_sdf as sdf_model
 from utils import utils_deepsdf
 import trimesh
