@@ -14,11 +14,28 @@ from utils import utils_mesh
 import pybullet as pb
 from datetime import datetime
 from torch.utils.tensorboard import SummaryWriter
+import argparse
 """Infer and reconstruct mesh from a partial point cloud.
 Store the mesh in the same folder where the latent code is located."""
 runs_sdf.__file__ = "results/runs_sdf/"
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+def get_parser():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--config",
+        type=str,
+        help="Path to config file."
+    )
+
+    parser.add_argument(
+        "--inputmesh",
+        type=str,
+        help="Path to input mesh."
+    )
+    args = parser.parse_args()
+    return args
 
 
 def read_params(cfg):
@@ -51,7 +68,7 @@ def reconstruct_object(cfg, latent_code, obj_idx, model, coords_batches, grad_si
     trimesh.exchange.export.export_mesh(trimesh.Trimesh(vertices, faces), obj_path, file_type='obj')
 
 
-def generate_partial_pointcloud(cfg):
+def generate_partial_pointcloud(cfg, inputmesh):
     """Load mesh and generate partial point cloud. The ratio of the visible bounding box is defined in the config file.
     Args:
         cfg: config file
@@ -60,6 +77,7 @@ def generate_partial_pointcloud(cfg):
         """
     # Load mesh
     obj_path = os.path.join(os.path.dirname(RekoTest.__file__), 'model_normalized.obj')
+    obj_path = inputmesh
 
     ## obj_path = os.path.join('data/RekoTest/','model_normalized.obj')
     mesh_original = utils_mesh._as_mesh(trimesh.load(obj_path))
@@ -84,7 +102,7 @@ def generate_partial_pointcloud(cfg):
     return samples
 
 
-def main(cfg):
+def main(cfg,inputmesh):
     model_settings = read_params(cfg)
 
     # Set directory and paths
@@ -117,7 +135,7 @@ def main(cfg):
     coords_batches = torch.split(coords, 100000)
 
     # Generate partial point cloud
-    pointcloud = generate_partial_pointcloud(cfg)
+    pointcloud = generate_partial_pointcloud(cfg, inputmesh)
 
     # Save partial pointcloud
     pointcloud_path = os.path.join(inference_dir, 'partial_pointcloud.npy')
@@ -148,9 +166,11 @@ def main(cfg):
 
 
 if __name__ == '__main__':
-
-    cfg_path = os.path.join(os.path.dirname(config_files.__file__), 'shape_completion.yaml')
+    args = get_parser()
+    ## cfg_path = os.path.join(os.path.dirname(config_files.__file__), 'shape_completion.yaml')
+    cfg_path = args.config
+    inputmesh = args.inputmesh
     with open(cfg_path, 'rb') as f:
         cfg = yaml.load(f, Loader=yaml.FullLoader)
 
-    main(cfg)
+        main(cfg, inputmesh)
